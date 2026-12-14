@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service de Maison</title>
+<meta name="claude:search" content="Website van Service de Maison, een persoonlijke huizenservice voor tweede woningen en vakantiewoningen rond Melay in de Haute-Marne. Bezoekers lezen over woningcontrole, sleutelbeheer, schoonmaak, tuinonderhoud en co-hosting, en kunnen mailen of bellen. Olijfgroen, crème en goud met klassieke schreefletters en foto's van het Franse platteland.">
+<meta name="description" content="Service de Maison: persoonlijke zorg voor uw tweede woning en vakantiewoning in en rond Melay, Haute-Marne. Woningcontrole, sleutelbeheer, schoonmaak, tuinonderhoud en co-hosting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Allura&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f3e8,#1c2118);--card:light-dark(#fffdf7,#252b20);--ink:light-dark(#2a2e22,#ece6d6);--soft:light-dark(#5c6150,#b9b4a3);
+--olive:#4a5a35;--olive2:#3a4729;--gold:#b8955a;--goldlt:#e3cf9f;--line:light-dark(#e2d8c3,#3a4232);--head:light-dark(#3a4729,#e3cf9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--head);line-height:1.08;margin:0 0 .5em;font-weight:600}
+h2{font-size:clamp(32px,5vw,48px)}
+h3{font-size:25px;margin-bottom:.35em}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.script{font-family:Allura,cursive;font-weight:400}
+section{padding:clamp(56px,9vw,100px) 0}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--olive2);color:#f3ead6;border-bottom:1px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;padding:8px 0}
+.brand svg{width:46px;height:30px;flex:none}
+.brand b{font:600 23px/1 "Cormorant Garamond",serif;color:var(--goldlt);letter-spacing:.02em}
+nav{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none;padding:10px 0;color:#f3ead6;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--goldlt)}
+@media(max-width:760px){nav{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}nav a{flex:none}}
+
+/* hero */
+.hero{background:var(--olive);color:#f3ead6;padding:0;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:stretch;max-width:none;padding:0}
+.hero .txt{padding:clamp(40px,7vw,90px) clamp(20px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{color:#fbf5e6;font-size:clamp(44px,6.5vw,76px);margin-bottom:.1em}
+.hero .sub{font:600 18px "Cormorant Garamond",serif;letter-spacing:.18em;color:var(--goldlt);margin-bottom:22px}
+.hero .script{font-size:clamp(34px,4.5vw,50px);color:var(--goldlt);line-height:1.1;margin-bottom:4px}
+.hero .fr{font-style:italic;font-family:"Cormorant Garamond",serif;font-size:21px;color:#e9dfc6;margin-bottom:22px}
+.hero p{color:#ece4d0;max-width:52ch}
+.hero .img{background:url(img/huis.jpg) center/cover;min-height:420px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:40px;text-decoration:none;font-weight:700;font-size:16px;border:1px solid var(--goldlt)}
+.btn svg{width:20px;height:20px}
+.btn.solid{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.solid:hover{background:#a6824a}
+.btn.ghost{color:#f3ead6}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn:focus-visible,nav a:focus-visible,.mail:focus-visible{outline:2px solid var(--goldlt);outline-offset:3px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .img{min-height:280px;order:-1}}
+
+.region{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:15px;color:var(--goldlt);margin:6px 0 20px}
+.region svg{width:18px;height:18px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about figure{margin:0;display:grid;gap:14px}
+.about img{width:100%;border-radius:6px;display:block;box-shadow:0 10px 30px rgba(40,45,30,.18)}
+.about .quote{font-size:34px;color:var(--gold);line-height:1.2;margin-top:10px}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* strengths */
+.kracht{background:var(--card);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:34px}
+.k{display:grid;grid-template-columns:54px minmax(0,1fr);gap:16px;align-items:start}
+.ico{width:54px;height:54px;border-radius:50%;background:var(--olive);display:grid;place-items:center;color:var(--goldlt)}
+.ico svg{width:28px;height:28px}
+.k h3{font-size:23px}
+.k p{color:var(--soft);font-size:16px;margin:0}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:34px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px}
+.s .ico{margin-bottom:16px}
+.s p,.s li{font-size:16px}
+.s p{color:var(--soft)}
+ul{margin:0 0 1em;padding:0;list-style:none}
+li{position:relative;padding-left:22px;margin:4px 0}
+li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+/* co-hosting */
+.cohost{background:var(--olive);color:#efe7d3}
+.cohost h2,.cohost h3{color:#fbf5e6}
+.cohost .lead{color:#e2d9c3}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:30px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cohost ul{columns:2 260px;column-gap:30px}
+.cohost li{break-inside:avoid}
+.note{border-left:2px solid var(--gold);padding:4px 0 4px 18px;font-style:italic;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.35;color:#fbf5e6}
+.small{font-size:15px;opacity:.85}
+
+/* area */
+.area{position:relative;color:#fbf5e6;background:linear-gradient(90deg,rgba(34,42,24,.88),rgba(34,42,24,.55) 60%,rgba(34,42,24,.2)),url(img/dorp.jpg) center/cover}
+.area h2{color:#fbf5e6}
+.area p{max-width:56ch;color:#efe7d3}
+.depts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.depts span{border:1px solid var(--goldlt);color:var(--goldlt);padding:6px 16px;border-radius:30px;font-size:15px}
+
+/* why */
+.why ol{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.why ol li{padding:22px;border-top:2px solid var(--gold);background:var(--card);margin:0}
+.why ol li::before{display:none}
+.why b{display:block;font:600 24px "Cormorant Garamond",serif;color:var(--head);margin-bottom:4px}
+
+/* contact */
+.contact{background:var(--olive2);color:#efe7d3;text-align:center}
+.contact h2{color:#fbf5e6}
+.contact .lead{color:#e2d9c3;margin:0 auto 30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;max-width:900px;margin:0 auto}
+.mail{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 18px;border:1px solid rgba(227,207,159,.45);border-radius:8px;text-decoration:none;color:#fbf5e6}
+.mail:hover{background:rgba(255,255,255,.06)}
+.mail .ico{background:var(--gold);color:#fff}
+.mail small{color:var(--goldlt);font-size:14px}
+.mail strong{font-size:18px;overflow-wrap:anywhere}
+.contact .script{font-size:44px;color:var(--goldlt);margin-top:36px}
+
+footer{background:#2b3520;color:#cfc6ae;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--goldlt)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#home" aria-label="Service de Maison, naar boven">
+   <svg viewBox="0 0 46 30" fill="none" stroke="#e3cf9f" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 27c10-4 28-4 42 0"/><path d="M6 25V14L18 5l12 9v11"/><path d="M2 16L18 3l14 11"/><rect x="15" y="16" width="6" height="6"/><path d="M36 24v-9l2-5 2 5v9M34 18h8"/></svg>
+   <b>Service de Maison</b>
+  </a>
+  <nav aria-label="Hoofdmenu">
+   <a href="#over-ons">Over ons</a>
+   <a href="#diensten">Diensten</a>
+   <a href="#verhuur">Verhuur</a>
+   <a href="#werkgebied">Werkgebied</a>
+   <a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap">
+  <div class="txt">
+   <h1>Service de Maison</h1>
+   <div class="sub">HUIZEN SERVICE · DEPT. 52-70-88</div>
+   <div class="script">Uw huis, onze zorg.</div>
+   <div class="fr">Votre maison, notre engagement.</div>
+   <p>Persoonlijke zorg voor uw tweede woning en vakantiewoning in Frankrijk. Van een regelmatige huiscontrole tot het klaarmaken van uw woning voor aankomst, van sleutelbeheer tot ondersteuning bij de verhuur.</p>
+   <div class="region"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg> Melay, Haute-Marne · Haute-Saône · Vosges en omgeving</div>
+   <div class="btns">
+    <a class="btn solid" href="mailto:servicedemaison@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Mail ons</a>
+    <a class="btn ghost" href="#diensten">Bekijk onze diensten</a>
+   </div>
+  </div>
+  <div class="img" role="img" aria-label="Stenen huis met groene luiken en bloemen, met op de achtergrond een Frans dorp"></div>
+ </div>
+</section>
+
+<section class="about" id="over-ons">
+ <div class="wrap">
+  <div>
+   <h2>Aangenaam, wij zijn Marieke &amp; Valentijn</h2>
+   <p class="lead">Service de Maison is ontstaan vanuit liefde voor het Franse platteland en het plezier om iets voor een ander te kunnen betekenen.</p>
+   <p>Na onze verhuizing vanuit Nederland hebben we ons thuis gevonden in Melay, een klein dorpje midden in het Franse platteland. We genieten van de rust, de groene heuvels en het leven in Frankrijk. Vanuit die plek zijn we Service de Maison gestart: een persoonlijke dienstverlening voor eigenaren van tweede woningen en vakantiewoningen in onze omgeving.</p>
+   <p>We weten hoe fijn het is om een eigen plek in Frankrijk te hebben. En we begrijpen ook dat het soms lastig is om alles op afstand te regelen. Een woning moet gecontroleerd worden, de tuin groeit door en soms moet er iemand aanwezig zijn voor een monteur of leverancier. Juist bij die praktische zaken helpen wij graag.</p>
+   <p>Geen groot bedrijf met wisselende medewerkers, maar rechtstreeks contact met ons. U weet wie er voor uw woning zorgt en bij wie u terechtkunt met vragen.</p>
+   <div class="script quote">Wij zorgen met aandacht voor uw huis, alsof het een beetje van onszelf is.</div>
+  </div>
+  <figure>
+   <img src="img/dorp.jpg" alt="Glooiend landschap met wijngaarden en een dorpje met kerktoren">
+  </figure>
+ </div>
+</section>
+
+<section class="kracht" id="kracht">
+ <div class="wrap">
+  <h2>Onze kracht</h2>
+  <p class="lead">Het fijne gevoel dat er iemand in de buurt is die naar uw huis omkijkt wanneer u er niet bent.</p>
+  <div class="grid" id="kgrid"></div>
+ </div>
+</section>
+
+<section id="diensten">
+ <div class="wrap">
+  <h2>Alles geregeld, ook als u er niet bent</h2>
+  <p class="lead">Iedere woning en iedere eigenaar is anders. Daarom bieden we verschillende diensten aan die u afzonderlijk of in combinatie kunt afnemen.</p>
+  <div class="svc" id="sgrid"></div>
+ </div>
+</section>
+
+<section class="cohost" id="verhuur">
+ <div class="wrap">
+  <h2>Uw vakantiewoning verhuren, met iemand ter plaatse</h2>
+  <p class="lead">Heeft u een vakantiewoning in Frankrijk die u verhuurt, maar woont u zelf in Nederland of verder weg? Dan kunnen wij u ondersteunen als lokale co-host.</p>
+  <div class="cols">
+   <div>
+    <h3>Wat kunnen we voor u betekenen?</h3>
+    <p class="small">Afhankelijk van uw woning en de afspraken die we samen maken, kunnen we onder andere verzorgen:</p>
+    <ul>
+     <li>Persoonlijke check-in en check-out</li>
+     <li>Sleutelbeheer en toegang tot de woning</li>
+     <li>De woning schoon en verhuurklaar maken</li>
+     <li>Bedden opmaken en linnengoed verzorgen</li>
+     <li>De woning voorbereiden voor aankomst</li>
+     <li>Gasten persoonlijk ontvangen en wegwijs maken</li>
+     <li>Controle van de woning na vertrek</li>
+     <li>De woning klaarmaken voor de volgende gasten</li>
+     <li>Praktische vragen van gasten tijdens hun verblijf</li>
+     <li>Aanwezigheid bij monteurs of leveranciers</li>
+     <li>Kleine problemen signaleren en waar mogelijk ter plaatse helpen</li>
+    </ul>
+   </div>
+   <div>
+    <p>Verhuren brengt praktische werkzaamheden met zich mee. Gasten ontvangen, de woning voorbereiden, schoonmaak regelen en controleren of alles na vertrek weer in orde is. Wij kunnen u helpen om dat proces soepeler te laten verlopen.</p>
+    <p>U hoeft niet alles uit handen te geven. Misschien wilt u alleen hulp bij de ontvangst en de sleuteloverdracht, of zoekt u juist iemand die meerdere praktische taken voor u coördineert. We bespreken graag wat bij uw woning, uw verhuur en uw wensen past.</p>
+    <p class="note">U blijft de eigenaar en houdt de regie. Wij helpen u met de praktische zaken ter plaatse.</p>
+    <p class="small">Co-hosting wordt afgestemd op de woning, de gewenste werkzaamheden en onze beschikbaarheid.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="maatwerk">
+ <div class="wrap cols" style="margin-top:0">
+  <div>
+   <h2>Maandpakketten &amp; maatwerk</h2>
+   <p class="lead">Een oplossing die bij uw woning past.</p>
+   <p>Sommige eigenaren hebben genoeg aan een controle per maand. Anderen willen hun woning vaker laten controleren of hebben behoefte aan extra hulp met de tuin, sleutelbeheer of de voorbereiding van aankomsten. Daarom bieden we de mogelijkheid om afspraken te maken voor terugkerende controles en aanvullende diensten.</p>
+   <h3>We bespreken samen</h3>
+   <ul>
+    <li>Hoe vaak uw woning gecontroleerd moet worden</li>
+    <li>Welke werkzaamheden u wilt laten uitvoeren</li>
+    <li>Of u sleutelbeheer nodig heeft</li>
+    <li>Of u extra hulp wilt bij aankomst of verhuur</li>
+    <li>Welke terugkoppeling u prettig vindt</li>
+   </ul>
+   <p>Op basis daarvan maken we een passend voorstel. U betaalt voor de diensten die bij uw situatie passen. De tarieven en eventuele maandpakketten bespreken we vooraf, zodat duidelijk is welke werkzaamheden zijn inbegrepen en welke als extra worden berekend.</p>
+  </div>
+  <div>
+   <h2>Spoedbezoeken</h2>
+   <p class="lead">Soms kan iets niet wachten.</p>
+   <p>Een lekkage, stormschade of een ander probleem bij uw woning kan voor flink wat zorgen zorgen, zeker wanneer u zelf niet in Frankrijk bent.</p>
+   <p>Als u ons nodig heeft, kunt u contact met ons opnemen. Wanneer we beschikbaar zijn, bekijken we of we ter plaatse kunnen gaan om de situatie te controleren en waar mogelijk de eerste praktische stappen te zetten. We houden u op de hoogte van wat we aantreffen en bespreken met u wat er verder nodig is.</p>
+   <p class="small">Spoedbezoeken zijn afhankelijk van onze beschikbaarheid. We bieden daarom geen gegarandeerde 24/7-aanwezigheid.</p>
+  </div>
+ </div>
+</section>
+
+<section class="area" id="werkgebied">
+ <div class="wrap">
+  <h2>Ons werkgebied</h2>
+  <div class="depts"><span>Haute-Marne (52)</span><span>Haute-Saône (70)</span><span>Vosges (88)</span></div>
+  <p>Wij zijn gevestigd in Melay, in de Haute-Marne, en richten ons voornamelijk op woningen in Melay en de omliggende dorpen, doorgaans binnen een straal van ongeveer 15 kilometer. Zo kunnen we dichtbij uw woning blijven en de werkzaamheden praktisch organiseren.</p>
+  <p>Ligt uw tweede woning of vakantiewoning iets verder weg? Neem gerust contact met ons op. We bekijken graag samen of we iets voor u kunnen betekenen.</p>
+ </div>
+</section>
+
+<section class="why" id="waarom">
+ <div class="wrap">
+  <h2>Waarom Service de Maison?</h2>
+  <p class="lead">We vinden het belangrijk dat u met een gerust gevoel van uw Franse woning kunt genieten, ook wanneer u er zelf niet bent.</p>
+  <ol>
+   <li><b>Persoonlijk contact</b>U heeft rechtstreeks contact met Marieke &amp; Valentijn.</li>
+   <li><b>Lokaal aanwezig</b>Wij wonen zelf in Melay en kennen de omgeving.</li>
+   <li><b>Flexibel</b>Diensten kunnen worden afgestemd op uw wensen.</li>
+   <li><b>Betrokken</b>We denken mee en signaleren bijzonderheden.</li>
+   <li><b>Praktisch</b>Van een sleuteloverdracht tot een woning die klaarstaat voor aankomst.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <h2>Even kennismaken?</h2>
+  <p class="lead">Heeft u een tweede woning in Frankrijk of verhuurt u een vakantiewoning in de omgeving van Melay? We horen graag wat u nodig heeft, maken met plezier persoonlijk kennis en bespreken vrijblijvend welke mogelijkheden er zijn.</p>
+  <div class="cards">
+   <a class="mail" href="mailto:servicedemaison@outlook.com">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+    <small>E-mail</small><strong>servicedemaison@outlook.com</strong>
+   </a>
+   <a class="mail" href="tel:+33635417899">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span>
+    <small>Frankrijk</small><strong>+33 6 35 41 78 99</strong>
+   </a>
+   <a class="mail" href="tel:+31630740759">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span>
+    <small>Nederland</small><strong>+31 6 30740759</strong>
+   </a>
+  </div>
+  <div class="script">Uw huis, onze zorg.</div>
+  <p>Neem gerust contact met ons op. We denken graag met u mee.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Service de Maison · Huizenservice · Melay, Haute-Marne</span>
+  <a href="mailto:servicedemaison@outlook.com">servicedemaison@outlook.com</a>
+ </div>
+</footer>
+
+<script>
+{
+const I={
+ shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+ people:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6M11 14.6c1.3-.4 2.5-.6 3.5-.6 3 0 5.5 2.5 5.5 6"/>',
+ home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+ heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+ hands:'<path d="m2 12 4-4 4 1 3-2 4 1 5 4"/><path d="m6 8 6 7a1.5 1.5 0 0 0 2.2-2l-1.7-2M9 15l2 2a1.5 1.5 0 0 0 2.2-2M16 13l2 2"/>',
+ leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19 14 10"/>',
+ key:'<circle cx="7.5" cy="15.5" r="3.5"/><path d="m10 13 10-10M16 7l2.5 2.5M14 9l2 2"/>',
+ sun:'<path d="M3 20h18"/><path d="M6 20a6 6 0 0 1 12 0"/><path d="M12 4v3M4.5 8.5l2 2M19.5 8.5l-2 2"/>',
+ bed:'<path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="1.8"/>',
+ tree:'<path d="M12 21v-7"/><path d="M12 14c-4 0-6-2.5-6-5.5S8.5 3 12 3s6 2.5 6 5.5S16 14 12 14z"/><path d="M8 21h8"/>',
+ cam:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>'
+};
+const svg=n=>`<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg></span>`;
+const K=[
+ ['shield','Betrouwbaar & discreet','Een huis op afstand vraagt om vertrouwen. Wij zorgen dat uw woning de aandacht krijgt die u zelf zou geven als u er bent.'],
+ ['people','Persoonlijk & vertrouwd','U heeft rechtstreeks contact met ons. We kennen uw woning en weten wat voor u belangrijk is.'],
+ ['home','Lokaal & aanwezig','Wij wonen zelf in de Haute-Marne en kunnen snel ter plaatse zijn wanneer dat nodig is.'],
+ ['heart','Zorg met aandacht','Uw huis, onze zorg. Ook voor de kleine dingen die het verschil maken.'],
+ ['hands','Flexibel & op maat','Van regelmatig huisbeheer tot een eenmalige controle, sleutelbeheer of een kleine extra klus.'],
+ ['leaf','Een vertrouwd paar extra handen','Soms is er maar iets kleins nodig. Even controleren, luchten, een sleutel overhandigen of iets regelen.']
+];
+document.getElementById('kgrid').innerHTML=K.map(([i,t,d])=>`<div class="k">${svg(i)}<div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+const S=[
+ ['home','Woningcontrole','Met een regelmatige controle houden we een oogje in het zeil wanneer u niet in Frankrijk bent. We controleren onder andere:',
+  ['De algemene staat van de woning en het terrein','Ramen, deuren en luiken','Mogelijke lekkages, vochtproblemen of andere bijzonderheden','De verwarming en zichtbare technische aandachtspunten','De tuin, het terras en de buitenruimte'],
+  'Zien we iets bijzonders? Dan nemen we contact met u op en bespreken we wat er nodig is.'],
+ ['key','Sleutelbeheer & toegang','Wij kunnen uw sleutel veilig beheren en, op afspraak, toegang tot de woning regelen voor:',
+  ['Eigenaren en hun familie','Vakantiegasten','Monteurs en installateurs','Schoonmakers en tuinonderhouders','Andere door u aangewezen personen'],
+  'Ook het openen en afsluiten van de woning kunnen we voor u verzorgen.'],
+ ['sun','Uw woning klaar voor aankomst','U komt aan, doet de deur open en kunt meteen genieten. Op afspraak bereiden wij uw woning voor door bijvoorbeeld:',
+  ['De woning vooraf te luchten','De luiken te openen of te sluiten','De verwarming of kachel aan te zetten, waar dat mogelijk en veilig is','De koelkast aan te zetten en de woning op temperatuur te brengen','Bedden op te maken en linnengoed klaar te leggen','Te controleren of alles netjes en klaar voor gebruik is'],''],
+ ['bed','Schoonmaak & linnengoed','Een verzorgde woning maakt het verschil, zowel voor uzelf als voor uw gasten. We helpen met:',
+  ['Schoonmaak van de woning','Bedden opmaken en beddengoed verschonen','Linnengoed verzorgen','De woning klaarmaken voor aankomst','Schoonmaak en controle na vertrek van gasten'],
+  'De werkzaamheden stemmen we vooraf af op uw woning en uw wensen.'],
+ ['tree','Tuinonderhoud & kleine werkzaamheden','Ook buiten vraagt een woning aandacht. Gras groeit, bladeren vallen en soms blijft een kleine klus liggen.',
+  ['Gras maaien','Bladeren opruimen','Terras en buitenruimte nalopen','Eenvoudige tuinwerkzaamheden','Kleine praktische klussen rondom de woning'],
+  'Voor grotere werkzaamheden helpen we waar mogelijk bij het contact met een lokale vakman, of zijn we aanwezig wanneer deze langskomt.'],
+ ['cam','Foto-update & communicatie','Wilt u weten hoe uw woning erbij staat zonder er zelf naartoe te hoeven? Na een afgesproken bezoek sturen we u een update met foto\'s en eventuele bijzonderheden.',
+  [],'Deze terugkoppeling hoort bij onze service. Zo weet u wat er is gedaan, hoe de woning erbij staat en of er iets is dat aandacht nodig heeft.']
+];
+document.getElementById('sgrid').innerHTML=S.map(([i,t,a,l,b])=>`<article class="s">${svg(i)}<h3>${t}</h3><p>${a}</p>${l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${b?`<p>${b}</p>`:''}</article>`).join('');
+}
+</script>
+</body>
+</html>
